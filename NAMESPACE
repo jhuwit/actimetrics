@@ -32,6 +32,20 @@ export(acti_calculate_wear_raw_ggir)
 export(acti_calibrate)
 export(acti_process)
 export(acti_process_study)
+export(acti_sleep_diary)
+export(acti_sleep_ensemble)
+export(acti_sleep_fuse_labels)
+export(acti_sleep_guider)
+export(acti_sleep_guider_requirements)
+export(acti_sleep_hdcza)
+export(acti_sleep_hlrb)
+export(acti_sleep_horangle)
+export(acti_sleep_l5)
+export(acti_sleep_label)
+export(acti_sleep_labels)
+export(acti_sleep_notworn)
+export(acti_sleep_setwindow)
+export(acti_sleep_sib)
 export(acti_threshold_counts)
 export(acti_threshold_enmo)
 export(acti_threshold_hildebrand)
@@ -49,4 +63,20 @@ export(py_acti_calculate_stepcount)
 import(actibase)
 import(actiread, except = "tzoffset_to_tz")
 import(stats)
+importFrom(actisomni,
+  acti_sleep_diary,
+  acti_sleep_ensemble,
+  acti_sleep_fuse_labels,
+  acti_sleep_guider,
+  acti_sleep_guider_requirements,
+  acti_sleep_hdcza,
+  acti_sleep_hlrb,
+  acti_sleep_horangle,
+  acti_sleep_l5,
+  acti_sleep_label,
+  acti_sleep_labels,
+  acti_sleep_notworn,
+  acti_sleep_setwindow,
+  acti_sleep_sib
+)
 importFrom(dplyr,.data)

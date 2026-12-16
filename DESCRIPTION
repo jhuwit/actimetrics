@@ -43,6 +43,7 @@ VignetteBuilder: knitr
 Imports: 
     actibase (>= 0.8.0),
     actiread,
+    actisomni (>= 0.5.0),
     actigraph.sleepr (>= 0.3.1),
     dplyr,
     lubridate,

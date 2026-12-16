@@ -1,6 +1,6 @@
 # actimetrics (development version)
 
-## Breaking changes
+## Changes
 
 * The sleep-period-time guiders and sleep/wake labelling functions
   (`acti_sleep_hdcza()`, `acti_sleep_hlrb()`, `acti_sleep_horangle()`,
@@ -8,9 +8,18 @@
   `acti_sleep_diary()`, `acti_sleep_guider()`,
   `acti_sleep_guider_requirements()`, `acti_sleep_sib()`,
   `acti_sleep_label()`, `acti_sleep_labels()`, `acti_sleep_fuse_labels()`,
-  and `acti_sleep_ensemble()`) have moved to the actisomni package, which
-  has the maintained versions. They are no longer exported from actimetrics,
-  so they no longer mask the actisomni functions when both are attached.
+  and `acti_sleep_ensemble()`) are now re-exported from actisomni, which is
+  now a dependency, instead of being implemented here. Code calling them
+  from actimetrics keeps working but gets actisomni's versions, so results
+  can differ from actimetrics 0.11.0: raw axes are now smoothed with a
+  five-second rolling median before angles are computed (`smooth =`, in
+  `acti_sleep_hdcza()`, `acti_sleep_horangle()`, `acti_sleep_sib()`, and
+  `acti_sleep_ensemble()`; use `smooth = "none"` for the old behaviour), and
+  `acti_sleep_hdcza()` now defaults to a data-driven threshold
+  (`threshold_percentile = 10`, `threshold_multiplier = 15`) instead of a
+  fixed 0.2 degrees; pass `threshold = 0.2` for the old behaviour.
+  Because the two packages now share one object, attaching both no longer
+  masks anything.
 
 # actimetrics 0.11.0
 

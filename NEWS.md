@@ -1,3 +1,17 @@
+# actimetrics (development version)
+
+## Breaking changes
+
+* The sleep-period-time guiders and sleep/wake labelling functions
+  (`acti_sleep_hdcza()`, `acti_sleep_hlrb()`, `acti_sleep_horangle()`,
+  `acti_sleep_l5()`, `acti_sleep_notworn()`, `acti_sleep_setwindow()`,
+  `acti_sleep_diary()`, `acti_sleep_guider()`,
+  `acti_sleep_guider_requirements()`, `acti_sleep_sib()`,
+  `acti_sleep_label()`, `acti_sleep_labels()`, `acti_sleep_fuse_labels()`,
+  and `acti_sleep_ensemble()`) have moved to the actisomni package, which
+  has the maintained versions. They are no longer exported from actimetrics,
+  so they no longer mask the actisomni functions when both are attached.
+
 # actimetrics 0.11.0
 
 ## New features

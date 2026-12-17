@@ -161,7 +161,7 @@ test_that("axis-based scoring requires axis1 instead of VM/sqrt(3)", {
 })
 
 test_that("sleepr helpers do not add a vector.magnitude column", {
-  epochs = actimetrics::acti_count_data
+  epochs = actibase::acti_count_data
   expect_false("vector.magnitude" %in% names(epochs))
   expect_false("vector.magnitude" %in% names(acti_standardize_actigraph.sleepr(epochs)))
   expect_false("vector.magnitude" %in% names(acti_calculate_wear(epochs)))
@@ -170,7 +170,7 @@ test_that("sleepr helpers do not add a vector.magnitude column", {
 })
 
 test_that("Cole-Kripke and Sadeh do not leave the scoring `count` column", {
-  epochs = actimetrics::acti_count_data
+  epochs = actibase::acti_count_data
   ck = acti_apply_cole_kripke(epochs)
   sadeh = acti_apply_sadeh(epochs)
   expect_false("count" %in% names(ck))

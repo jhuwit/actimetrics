@@ -20,6 +20,9 @@
   fixed 0.2 degrees; pass `threshold = 0.2` for the old behaviour.
   Because the two packages now share one object, attaching both no longer
   masks anything.
+* The `acti_count_data` example dataset moved to 'actibase' (>= 0.10.0);
+  use `actibase::acti_count_data`. It was removed here so that attaching
+  both packages does not mask one copy with the other.
 
 # actimetrics 0.11.0
 

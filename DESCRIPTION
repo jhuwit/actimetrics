@@ -41,9 +41,9 @@ Suggests:
 Encoding: UTF-8
 VignetteBuilder: knitr
 Imports: 
-    actibase (>= 0.8.0),
+    actibase (>= 0.10.0),
     actiread,
-    actisomni (>= 0.5.0),
+    actisomni (>= 0.6.0),
     actigraph.sleepr (>= 0.3.1),
     dplyr,
     lubridate,
@@ -54,7 +54,6 @@ Imports:
     stats,
     tidyr,
     methods
-LazyData: true
 Config/roxygen2/version: 8.1.1
 URL: https://github.com/jhuwit/actimetrics, https://jhuwit.github.io/actimetrics/
 BugReports: https://github.com/jhuwit/actimetrics/issues

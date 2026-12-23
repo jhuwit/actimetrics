@@ -1,15 +1,12 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes
+0 errors | 0 warnings | 1 note
 
-* This is an update release (0.11.0).
-* "Days since last update": this follows 0.9.0 closely because it fixes
-  step counts being shifted by the input's UTC offset, and is part of a
-  coordinated update of the 'activerse' packages against 'actibase' 0.8.0.
+* This is an update release (0.12.0).
 
-## Notes on the CRAN check page (0.10.0)
+## Notes on the CRAN check page
 
-The current CRAN check results show NOTEs under "checking dependencies in
+The CRAN check results for 0.11.0 show NOTEs under "checking dependencies in
 R code" on r-devel-linux-x86_64-fedora-clang, r-devel-linux-x86_64-fedora-gcc,
 r-release-macos-arm64 and r-oldrel-macos-arm64. These come from Python
 setup on the check machines, not from 'actimetrics' code:
@@ -28,16 +25,10 @@ hooks when its own functions are called.
 
 ---
 
-This release adds sleep-period-time guiders and sleep/wake labelling
-(`acti_sleep_*()`) and activity-intensity cut-point classifiers
-(`acti_threshold_*()`), and fixes several bugs (see NEWS.md), including:
+This release moves the sleep-period-time guiders and sleep/wake labelling
+functions (`acti_sleep_*()`) to 'actisomni' (>= 0.6.0), now on CRAN, and
+re-exports them here, so that attaching both packages no longer masks them.
+The `acti_count_data` example dataset likewise moved to 'actibase'
+(>= 0.10.0). Both are user-visible changes and are documented in NEWS.md.
 
-* Step counts from 'stepcount' are returned in the input's time zone
-  rather than mislabelled as UTC.
-* Epoch/unit arguments accept any form understood by
-  `actibase::acti_standardize_epoch()`; `ensure_all_time = TRUE` no longer
-  errors for units such as "5 seconds".
-* The Cole-Kripke, Sadeh, and Tudor-Locke wrappers no longer add a
-  superfluous `vector.magnitude` column or overwrite an input `count` column.
-
-'actibase' (>= 0.8.0), the current CRAN version, is now required.
+There are no reverse dependencies on CRAN.

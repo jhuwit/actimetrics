@@ -1,6 +1,6 @@
-# actimetrics (development version)
+# actimetrics 0.12.0
 
-## Changes
+## Breaking changes
 
 * The sleep-period-time guiders and sleep/wake labelling functions
   (`acti_sleep_hdcza()`, `acti_sleep_hlrb()`, `acti_sleep_horangle()`,

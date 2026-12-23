@@ -146,7 +146,7 @@ out = acti_calculate_counts(ac)
 #> [1] "Getting data back to 10Hz for accumulation"
 #> [1] "Summing epochs"
 # }
-data = actimetrics::acti_count_data
+data = actibase::acti_count_data
 wear = actimetrics::acti_calculate_wear(data)
 tro_wear = actimetrics::acti_calculate_wear(data, method = "troiano")
 ck = actimetrics::acti_calculate_cole_kripke(data)

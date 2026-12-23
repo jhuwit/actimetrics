@@ -1,6 +1,50 @@
 # Changelog
 
+## actimetrics (development version)
+
+### Changes
+
+- The sleep-period-time guiders and sleep/wake labelling functions
+  ([`acti_sleep_hdcza()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hdcza.html),
+  [`acti_sleep_hlrb()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hlrb.html),
+  [`acti_sleep_horangle()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_horangle.html),
+  [`acti_sleep_l5()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_l5.html),
+  [`acti_sleep_notworn()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_notworn.html),
+  [`acti_sleep_setwindow()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_setwindow.html),
+  [`acti_sleep_diary()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_diary.html),
+  [`acti_sleep_guider()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_guider.html),
+  [`acti_sleep_guider_requirements()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_guider_requirements.html),
+  [`acti_sleep_sib()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_sib.html),
+  [`acti_sleep_label()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_label.html),
+  [`acti_sleep_labels()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_labels.html),
+  [`acti_sleep_fuse_labels()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_fuse_labels.html),
+  and
+  [`acti_sleep_ensemble()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_ensemble.html))
+  are now re-exported from actisomni, which is now a dependency, instead
+  of being implemented here. Code calling them from actimetrics keeps
+  working but gets actisomni’s versions, so results can differ from
+  actimetrics 0.11.0: raw axes are now smoothed with a five-second
+  rolling median before angles are computed (`smooth =`, in
+  [`acti_sleep_hdcza()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hdcza.html),
+  [`acti_sleep_horangle()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_horangle.html),
+  [`acti_sleep_sib()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_sib.html),
+  and
+  [`acti_sleep_ensemble()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_ensemble.html);
+  use `smooth = "none"` for the old behaviour), and
+  [`acti_sleep_hdcza()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hdcza.html)
+  now defaults to a data-driven threshold (`threshold_percentile = 10`,
+  `threshold_multiplier = 15`) instead of a fixed 0.2 degrees; pass
+  `threshold = 0.2` for the old behaviour. Because the two packages now
+  share one object, attaching both no longer masks anything.
+- The `acti_count_data` example dataset moved to ‘actibase’ (\>=
+  0.10.0); use
+  [`actibase::acti_count_data`](https://jhuwit.github.io/actibase/reference/acti_count_data.html).
+  It was removed here so that attaching both packages does not mask one
+  copy with the other.
+
 ## actimetrics 0.11.0
+
+CRAN release: 2026-11-24
 
 ### New features
 
@@ -72,27 +116,27 @@ CRAN release: 2026-10-29
 
 - New sleep-period-time guiders following the GGIR sleep definitions
   (implemented without calling GGIR):
-  [`acti_sleep_hdcza()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_hdcza.md),
-  [`acti_sleep_hlrb()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_hlrb.md),
-  [`acti_sleep_horangle()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_horangle.md),
-  [`acti_sleep_l5()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_l5.md),
-  [`acti_sleep_notworn()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_notworn.md),
-  [`acti_sleep_setwindow()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_setwindow.md),
+  [`acti_sleep_hdcza()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hdcza.html),
+  [`acti_sleep_hlrb()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hlrb.html),
+  [`acti_sleep_horangle()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_horangle.html),
+  [`acti_sleep_l5()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_l5.html),
+  [`acti_sleep_notworn()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_notworn.html),
+  [`acti_sleep_setwindow()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_setwindow.html),
   and
-  [`acti_sleep_diary()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_diary.md),
+  [`acti_sleep_diary()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_diary.html),
   dispatched by
-  [`acti_sleep_guider()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_guider.md)
+  [`acti_sleep_guider()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_guider.html)
   (see
-  [`acti_sleep_guider_requirements()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_guider_requirements.md)).
-  [`acti_sleep_sib()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_sib.md)
+  [`acti_sleep_guider_requirements()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_guider_requirements.html)).
+  [`acti_sleep_sib()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_sib.html)
   detects sustained inactivity bouts,
-  [`acti_sleep_label()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_label.md)
+  [`acti_sleep_label()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_label.html)
   and
-  [`acti_sleep_labels()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_labels.md)
+  [`acti_sleep_labels()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_labels.html)
   turn guiders into epoch-level sleep/wake labels,
-  [`acti_sleep_fuse_labels()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_fuse_labels.md)
+  [`acti_sleep_fuse_labels()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_fuse_labels.html)
   combines labels with STAPLE, and
-  [`acti_sleep_ensemble()`](https://jhuwit.github.io/actimetrics/reference/acti_sleep_ensemble.md)
+  [`acti_sleep_ensemble()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_ensemble.html)
   runs the whole pipeline from raw or epoch data.
 - New activity-intensity classifiers:
   [`acti_threshold_counts()`](https://jhuwit.github.io/actimetrics/reference/acti_threshold_counts.md)

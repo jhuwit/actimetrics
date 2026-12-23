@@ -180,7 +180,7 @@ test_that("sleep diary metrics check epochs, diary, and data", {
 
 test_that("sleep diary metrics work on Cole-Kripke output", {
   skip_if_not_installed("actigraph.sleepr")
-  data = actimetrics::acti_count_data
+  data = actibase::acti_count_data
   ck = acti_calculate_cole_kripke(data)
   diary = data.frame(in_bed_time = data$time[5],
                      onset_time = data$time[10],

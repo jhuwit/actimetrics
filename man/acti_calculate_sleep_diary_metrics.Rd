@@ -76,7 +76,7 @@ instead detects bed and onset times from the counts, so its latency is
 always 0.
 }
 \examples{
-data = actimetrics::acti_count_data
+data = actibase::acti_count_data
 ck = acti_calculate_cole_kripke(data)
 diary = data.frame(
   in_bed_time = data$time[5],

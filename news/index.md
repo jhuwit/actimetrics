@@ -1,8 +1,8 @@
 # Changelog
 
-## actimetrics (development version)
+## actimetrics 0.12.0
 
-### Changes
+### Breaking changes
 
 - The sleep-period-time guiders and sleep/wake labelling functions
   ([`acti_sleep_hdcza()`](https://jhuwit.github.io/actisomni/reference/acti_sleep_hdcza.html),
